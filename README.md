@@ -19,7 +19,7 @@ rules, an `AGENTS.md`, a system prompt) can take the body of `ghostbox/SKILL.md`
 ## Connect the MCP server
 
 The skill works best with GhostBox's MCP tools. Create an API key in the GhostBox app (Settings,
-Agents, Connect an agent; Pro plan), keep it in the `DECOY_API_KEY` environment variable, and send it as a header:
+Agents, Connect an agent; Ultra plan), keep it in the `DECOY_API_KEY` environment variable, and send it as a header:
 
 - Endpoint: `https://api.decoy.henny.ai/mcp` (Streamable HTTP)
 - Header: `Authorization: Bearer <your API key>`
@@ -41,3 +41,9 @@ Connectors that require OAuth (claude.ai and ChatGPT custom connectors) can't co
 
 The REST API and its OpenAPI document (`https://api.decoy.henny.ai/v1/openapi.json`) work from any
 agent that can run `curl`.
+
+## Accounts and the CLI
+
+A GhostBox account is made in the GhostBox iPhone app; there is no sign-up through the API or the
+website yet. The `decoy` CLI is not on npm yet. The npm package named `decoy` is an unrelated
+project, so don't install it; use the MCP server or the REST API instead.

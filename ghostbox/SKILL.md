@@ -19,12 +19,14 @@ Use the first one available:
    these tools, use them.
 2. **The `decoy` CLI**, when you can run shell commands and `decoy whoami` shows a key. Add
    `--json` when you need to parse the output; plain output prints just the address.
-3. **The REST API** with `curl`, using `DECOY_API_KEY` and `DECOY_API_URL` from the environment.
-   The full contract is at `$DECOY_API_URL/v1/openapi.json` (no auth needed).
+3. **The REST API** with `curl`, using `DECOY_API_KEY` and `DECOY_API_URL` from the environment
+   (`DECOY_API_URL` is `https://api.decoy.henny.ai` unless the user set another). The full contract
+   is at `$DECOY_API_URL/v1/openapi.json` (no auth needed).
 
 If none is set up, tell the user once: they create an API key in the GhostBox app (Settings, Agents,
-Connect an agent; Pro plan) and either connect the MCP server or run `decoy login`. Do not ask them to paste the key
-into the chat.
+Connect an agent; Ultra plan) and either connect the MCP server or run `decoy login`. Do not ask them to paste the key
+into the chat. The account itself is made in the GhostBox iPhone app; there is no sign-up through
+the API yet, so don't try to create one for the user.
 
 ## Before a batch of work
 
@@ -95,8 +97,8 @@ CLI: 1 failed, 2 usage, 3 key missing or rejected).
 | Code | Meaning | Do this |
 | --- | --- | --- |
 | `bad_request` | An argument is wrong | Fix it and retry |
-| `unauthorized` | Key missing, revoked or wrong (over MCP this is HTTP 401, so the client reports a connection or sign-in failure) | Ask the user for a current key (via `decoy login` or their MCP config, not the chat) |
-| `forbidden` | The key lacks a scope, or the action is app-only | Tell the user what the key cannot do |
+| `unauthorized` | Key missing, revoked or wrong. Before the key is checked, the gateway answers HTTP 401 `{"message":"Unauthorized"}` for no key and HTTP 403 `{"message":"Forbidden"}` for a wrong or revoked one, with no `error.code`; MCP clients show either as a connection or sign-in failure | Ask the user for a current key (via `decoy login` or their MCP config, not the chat) |
+| `forbidden` | `error.code` `forbidden`: the key lacks a scope, or the action is app-only | Tell the user what the key cannot do |
 | `not_found` | No such alias for this user | Check the address with `list_aliases` |
 | `conflict` | No verified mailbox yet, or the alias is paused (the message says which) | No mailbox: tell the user to add and verify one in the app. Paused: resume it with `update_alias` if the user wants mail again |
 | `limit_reached` | A daily cap (resets at midnight UTC; `whoami` shows when) or a plan limit (no reset) | Do not retry in a loop. Tell the user which: wait for the reset, or change plan in the app |
