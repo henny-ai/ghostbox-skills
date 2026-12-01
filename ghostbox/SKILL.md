@@ -23,10 +23,11 @@ Use the first one available:
    (`DECOY_API_URL` is `https://api.decoy.henny.ai` unless the user set another). The full contract
    is at `$DECOY_API_URL/v1/openapi.json` (no auth needed).
 
-If none is set up, tell the user once: they create an API key in the GhostBox app (Settings, Agents,
-Connect an agent; Ultra plan) and either connect the MCP server or run `decoy login`. Do not ask them to paste the key
-into the chat. The account itself is made in the GhostBox iPhone app; there is no sign-up through
-the API yet, so don't try to create one for the user.
+If none is set up, tell the user once: they make an account and an API key on the website's
+account page (`https://ghostbox.me/account`: email code, add an inbox, Make API key; Ultra plan) or
+in the GhostBox app (Settings, Agents, Connect an agent), then either connect the MCP server or run
+`decoy login`. Do not ask them to paste the key into the chat. There is no sign-up through the API,
+so don't try to create an account for the user.
 
 ## Before a batch of work
 

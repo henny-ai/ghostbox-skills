@@ -44,6 +44,7 @@ agent that can run `curl`.
 
 ## Accounts and the CLI
 
-A GhostBox account is made in the GhostBox iPhone app; there is no sign-up through the API or the
-website yet. The `decoy` CLI is not on npm yet. The npm package named `decoy` is an unrelated
+Make a GhostBox account at https://ghostbox.me/account (email code, no app needed) or in the
+GhostBox iPhone app. The same page adds the forwarding inbox and, on Ultra, makes the API key an
+agent uses. There is no sign-up through the API. The `decoy` CLI is not on npm yet. The npm package named `decoy` is an unrelated
 project, so don't install it; use the MCP server or the REST API instead.
