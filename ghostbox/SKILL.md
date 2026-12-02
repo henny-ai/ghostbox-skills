@@ -17,7 +17,7 @@ Use the first one available:
    `get_alias_activity`, `list_contacts`, `create_contact_address`, `block_sender`, and `read_messages` only
    when it is listed: that needs the agent inbox on and a key with `messages:read`). If you see
    these tools, use them.
-2. **The `decoy` CLI**, when you can run shell commands and `decoy whoami` shows a key. Add
+2. **The `ghostbox` CLI**, when you can run shell commands and `ghostbox whoami` shows a key. Add
    `--json` when you need to parse the output; plain output prints just the address.
 3. **The REST API** with `curl`, using `DECOY_API_KEY` and `DECOY_API_URL` from the environment
    (`DECOY_API_URL` is `https://api.decoy.henny.ai` unless the user set another). The full contract
@@ -26,12 +26,12 @@ Use the first one available:
 If none is set up, tell the user once: they make an account and an API key on the website's
 account page (`https://ghostbox.me/account`: email code, add an inbox, Make API key; Ultra plan) or
 in the GhostBox app (Settings, Agents, Connect an agent), then either connect the MCP server or run
-`decoy login`. Do not ask them to paste the key into the chat. There is no sign-up through the API,
+`ghostbox login`. Do not ask them to paste the key into the chat. There is no sign-up through the API,
 so don't try to create an account for the user.
 
 ## Before a batch of work
 
-Call `whoami` (`decoy whoami`, `GET /v1/me`) to see the key's scopes, the plan, how many aliases
+Call `whoami` (`ghostbox whoami`, `GET /v1/me`) to see the key's scopes, the plan, how many aliases
 are left today (`today.aliasesRemaining`) and the request rate limit. Plan within those numbers
 instead of finding them by hitting a limit.
 
@@ -39,19 +39,19 @@ instead of finding them by hitting a limit.
 
 1. **Reuse first.** Look for an active alias for this site:
    - MCP: `list_aliases` with `website` set to the bare domain (`figma.com`) and `status: active`.
-   - CLI: `decoy new figma.com --reuse` does the lookup and the create in one step.
+   - CLI: `ghostbox new figma.com --reuse` does the lookup and the create in one step.
    - REST: `GET /v1/aliases?website=figma.com&status=active`.
 2. **Otherwise create one** with the website as a bare domain and a short label the user will
    recognise:
    - MCP: `create_alias` with `website`, `label`, and an `idempotencyKey` (any unique string,
      such as `signup-figma.com-<date>`), so a retry never makes a second alias.
-   - CLI: `decoy new figma.com --label Figma`.
+   - CLI: `ghostbox new figma.com --label Figma`.
    - REST: `POST /v1/aliases` with `{"website":"figma.com","label":"Figma"}` and an
      `Idempotency-Key` header.
 3. **Use the returned `address`** in the form's email field. Never type, guess or reveal the
    user's real address; GhostBox never returns it, and you should not look for it elsewhere.
 4. **Confirmation emails** go to the user's inbox. To check that one arrived, read
-   `get_alias_activity` (or `decoy activity <address>`): a `forwarded` event with the site's
+   `get_alias_activity` (or `ghostbox activity <address>`): a `forwarded` event with the site's
    `senderDomain` means it is there. Only where `read_messages` is listed and the alias was
    created with `retainForAgents: true` can you read the message yourself, for example to follow
    a confirmation link. Otherwise ask the user to click it.
@@ -61,22 +61,24 @@ Options worth knowing when creating:
 - `singleUse: true` (`--single-use`): the alias pauses itself after the first email. Good for
   one-time codes, receipts and downloads.
 - `expiresAt` (`--expires <ISO time>`): stops forwarding after a date, for trials and events.
-- `style` (`--style`): `random` (`k7f2q9mx3t@…`), `words` (`haunted.toaster.13@…`) or `cheeky`
-  (`goose.lawyer.42@…`), `cool` (`velvet.thunder.24@…`), or the adult `spicy` (R-rated) and `filthy` (explicit, on its own domain), only if the user asks for them. Leave it
-  out to use the user's saved style (else `random` for agents).
+- `style` (`--style`): `random` (Plain in the app, `k7f2q9mx3t@…`), `words` (Mixed,
+  `haunted.toaster.13@…`), `cheeky` (Funny, `goose.lawyer.42@…`), `cool` (`velvet.thunder.24@…`),
+  or the adult `spicy` (R-rated) and `filthy` (explicit, on its own domain), only if the user asks
+  for them. The CLI takes the app's names too (`--funny`, `--style mixed`). Leave it out to use
+  the user's saved style (else `random` for agents).
   Only pass one when the user asks for it.
 - `prefix` (`--prefix`): a word in front of the address, such as `shop.haunted.toaster.13@…`.
   Leave it out to use the user's saved prefix; `""` means none. Role, brand, spam and rude words
   are refused with `bad_request`; pick another word rather than retrying the same one.
-- `list_alias_styles` (`decoy styles`) shows each style with examples and the user's defaults.
+- `list_alias_styles` (`ghostbox styles`) shows each style with examples and the user's defaults.
 - `domain` (`--domain`): the alias domain. Leave it out to use the user's default; pass one only
-  when the user asks. `list_alias_domains` (`decoy domains`) lists the choices.
+  when the user asks. `list_alias_domains` (`ghostbox domains`) lists the choices.
 
 ## Stopping mail
 
 - **Pause** the alias to stop all mail: `update_alias` with `status: paused`, or
-  `decoy pause <address>`. Resume the same way with `active`.
-- **Block one sender** but keep the alias: `block_sender`, or `decoy block <address> <sender>`.
+  `ghostbox pause <address>`. Resume the same way with `active`.
+- **Block one sender** but keep the alias: `block_sender`, or `ghostbox block <address> <sender>`.
 - **Deleting is not possible with an API key, on purpose.** Deletion is permanent, so the user
   does it in the GhostBox app. If asked to delete, pause instead and tell the user they can delete
   it in the app.
@@ -84,10 +86,10 @@ Options worth knowing when creating:
 ## Sending from an alias
 
 To let the user write to someone from an alias, get a relay address with
-`create_contact_address` (or `decoy send-as <alias> <recipient>`). Mail the user sends from their
+`create_contact_address` (or `ghostbox send-as <alias> <recipient>`). Mail the user sends from their
 own verified mailbox to the returned `reverseAddress` is delivered to the recipient from the
 alias. To write to someone the alias already exchanged mail with, `list_contacts` (or
-`decoy contacts <alias>`) gives their relay addresses directly. GhostBox only relays mail from the user's own verified mailbox, so you cannot send as an alias
+`ghostbox contacts <alias>`) gives their relay addresses directly. GhostBox only relays mail from the user's own verified mailbox, so you cannot send as an alias
 yourself.
 
 ## Errors and what to do
@@ -98,7 +100,7 @@ CLI: 1 failed, 2 usage, 3 key missing or rejected).
 | Code | Meaning | Do this |
 | --- | --- | --- |
 | `bad_request` | An argument is wrong | Fix it and retry |
-| `unauthorized` | Key missing, revoked or wrong. Before the key is checked, the gateway answers HTTP 401 `{"message":"Unauthorized"}` for no key and HTTP 403 `{"message":"Forbidden"}` for a wrong or revoked one, with no `error.code`; MCP clients show either as a connection or sign-in failure | Ask the user for a current key (via `decoy login` or their MCP config, not the chat) |
+| `unauthorized` | Key missing, revoked or wrong. Before the key is checked, the gateway answers HTTP 401 `{"message":"Unauthorized"}` for no key and HTTP 403 `{"message":"Forbidden"}` for a wrong or revoked one, with no `error.code`; MCP clients show either as a connection or sign-in failure | Ask the user for a current key (via `ghostbox login` or their MCP config, not the chat) |
 | `forbidden` | `error.code` `forbidden`: the key lacks a scope, or the action is app-only | Tell the user what the key cannot do |
 | `not_found` | No such alias for this user | Check the address with `list_aliases` |
 | `conflict` | No verified mailbox yet, or the alias is paused (the message says which) | No mailbox: tell the user to add and verify one in the app. Paused: resume it with `update_alias` if the user wants mail again |
