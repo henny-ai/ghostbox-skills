@@ -24,7 +24,7 @@ Use the first one available:
    is at `$DECOY_API_URL/v1/openapi.json` (no auth needed).
 
 If none is set up, tell the user once: they make an account and an API key on the website's
-account page (`https://ghostbox.me/account`: email code, add an inbox, Make API key; Ultra plan) or
+account page (`https://ghostbox.me/account`: email code, add an inbox, Make API key; every plan) or
 in the GhostBox app (Settings, Agents, Connect an agent), then either connect the MCP server or run
 `ghostbox login`. Do not ask them to paste the key into the chat. There is no sign-up through the API,
 so don't try to create an account for the user.
