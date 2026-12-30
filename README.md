@@ -1,8 +1,8 @@
 # GhostBox skills
 
-[GhostBox](https://ghostbox.me) gives each site its own email alias that forwards to your real inbox.
-The `ghostbox` skill teaches any AI agent to hand out an alias instead of your real address, reuse
-one alias per site, and pause instead of delete.
+[GhostBox](https://ghostbox.me) gives each site its own email address that forwards to your real inbox.
+The `ghostbox` skill teaches any AI agent to hand out an address instead of your real address, reuse
+one address per site, and pause instead of delete.
 
 ## Install the skill
 
