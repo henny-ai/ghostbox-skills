@@ -106,8 +106,8 @@ CLI: 1 failed, 2 usage, 3 key missing or rejected).
 | `unauthorized` | Key missing, revoked or wrong. Before the key is checked, the gateway answers HTTP 401 `{"message":"Unauthorized"}` for no key and HTTP 403 `{"message":"Forbidden"}` for a wrong or revoked one, with no `error.code`; MCP clients show either as a connection or sign-in failure | Ask the user for a current key (via `ghostbox login` or their MCP config, not the chat) |
 | `forbidden` | `error.code` `forbidden`: the key lacks a scope, or the action is app-only | Tell the user what the key cannot do |
 | `not_found` | No such address for this user | Check the address with `list_aliases` |
-| `conflict` | No verified mailbox yet, or the address is paused (the message says which) | No mailbox: tell the user to add and verify one in the app. Paused: resume it with `update_alias` if the user wants mail again |
-| `limit_reached` | A daily cap (resets at midnight UTC; `whoami` shows when) or a plan limit (no reset) | Do not retry in a loop. Tell the user which: wait for the reset, or change plan in the app |
+| `conflict` | No verified mailbox yet, or the address is paused (the message says which) | No mailbox: tell the user to add and verify one at `https://ghostbox.me/account` or in the app. Paused: resume it with `update_alias` if the user wants mail again |
+| `limit_reached` | A daily cap (resets at midnight UTC; `whoami` shows when) or a plan limit (no reset) | Do not retry in a loop. Tell the user which: wait for the reset, or upgrade. A plan limit's message carries the upgrade link (`https://ghostbox.me/upgrade?plan=plus`): give it to the user, who upgrades in any browser, no app needed |
 | `rate_limited` | Too many requests just now | Wait the seconds it names (`Try again in N seconds`, or `Retry-After` in REST), then retry once |
 | `feature_disabled` | The agent inbox is off | Fall back to `get_alias_activity` and ask the user |
 
