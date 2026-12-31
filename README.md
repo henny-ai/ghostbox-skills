@@ -16,10 +16,22 @@ Other agents that read the `SKILL.md` format take the same folder in their own s
 In the Claude app, upload the `ghostbox` folder as a skill. An agent with no skill support (Cursor
 rules, an `AGENTS.md`, a system prompt) can take the body of `ghostbox/SKILL.md` as instructions.
 
+## Claude plugin
+
+This repository is also GhostBox's Claude plugin: `.claude-plugin/plugin.json` lists the skill, the
+GhostBox connector (`.mcp.json`, `https://ghostbox.me/mcp`) and the icon the Claude directory shows.
+In Claude, add GhostBox from the directory and sign in with your email when you connect.
+
 ## Connect the MCP server
 
-The skill works best with GhostBox's MCP tools. Create an API key in the GhostBox app (Settings,
-Agents, Connect an agent; Ultra plan), keep it in the `DECOY_API_KEY` environment variable, and send it as a header:
+The skill works best with GhostBox's MCP tools. Clients that sign in with OAuth (claude.ai,
+ChatGPT, Claude Code) take only the URL, `https://ghostbox.me/mcp`:
+
+Claude Code: `claude mcp add --transport http ghostbox https://ghostbox.me/mcp`, then `/mcp` to sign in.
+
+Clients without OAuth use an API key from https://ghostbox.me/account or the GhostBox app
+(Settings, Agents, Connect an agent). Keep it in the `DECOY_API_KEY` environment variable and send
+it as a header:
 
 - Endpoint: `https://api.decoy.henny.ai/mcp` (Streamable HTTP)
 - Header: `Authorization: Bearer <your API key>`
@@ -34,10 +46,6 @@ Cursor (`~/.cursor/mcp.json`):
 
 Other clients take the same URL and header; check how yours reads an environment variable in its
 config.
-
-Claude Code: `claude mcp add --transport http ghostbox https://api.decoy.henny.ai/mcp --header "Authorization: Bearer $DECOY_API_KEY"`
-
-Connectors that require OAuth (claude.ai and ChatGPT custom connectors) can't connect yet.
 
 The REST API and its OpenAPI document (`https://api.decoy.henny.ai/v1/openapi.json`) work from any
 agent that can run `curl`.
