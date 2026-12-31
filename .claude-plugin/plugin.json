@@ -1,0 +1,28 @@
+{
+  "name": "ghostbox",
+  "displayName": "GhostBox",
+  "version": "1.0.0",
+  "description": "Private email addresses your agent can make, forwarded to the inbox you already use.",
+  "author": {
+    "name": "Henny Labs",
+    "url": "https://ghostbox.me"
+  },
+  "homepage": "https://ghostbox.me/agents",
+  "repository": "https://github.com/henny-ai/ghostbox-skills",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "privacy",
+    "alias",
+    "hide my email",
+    "signup"
+  ],
+  "icon": "./icon.png",
+  "documentationUrl": "https://ghostbox.me/agents",
+  "supportUrl": "https://ghostbox.me/support",
+  "privacyPolicyUrl": "https://ghostbox.me/privacy",
+  "termsOfServiceUrl": "https://ghostbox.me/terms",
+  "skills": [
+    "./ghostbox"
+  ]
+}
