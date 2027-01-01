@@ -1,7 +1,7 @@
 {
   "name": "ghostbox",
   "displayName": "GhostBox",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Private email addresses your agent can make, forwarded to the inbox you already use.",
   "author": {
     "name": "Henny Labs",
