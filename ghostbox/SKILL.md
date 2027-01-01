@@ -19,24 +19,23 @@ Use the GhostBox connector's tools: `whoami`, `create_alias`, `list_alias_styles
 `list_contacts`, `create_contact_address`, `block_sender`, and `read_messages` only when it is
 listed.
 
-If they are missing, tell the user once to connect GhostBox: under Connectors on the plugin's page in
-Claude, with `/mcp` in Claude Code, or by adding `https://ghostbox.me/mcp` in another app, then
-signing in with their email. Setup for each app is at https://ghostbox.me/agents. Do not ask for a
-password, code or key in the chat, and do not try to create an account for the user.
+If they are missing, tell the user once to connect GhostBox under Connectors on the plugin's page,
+then sign in with their email. The guide for AI apps on GhostBox's website covers other apps. Do not
+ask for a password, code or key in the chat, and do not try to create an account for the user.
 
 ## Before a batch of work
 
 Call `whoami` to see the connection's scopes, the plan, how many addresses are left today
-(`today.aliasesRemaining`) and the request rate limit. Plan within those numbers
-instead of finding them by hitting a limit.
+(`aliasesRemaining`, under `today`) and the request rate limit. Plan within those numbers instead of
+finding them by hitting a limit.
 
 ## Signing up for something
 
 1. **Reuse first.** Look for an active address for this site: `list_aliases` with `website` set to
-   the bare domain (`figma.com`) and `status: active`.
+   the bare domain alone and `status: active`.
 2. **Otherwise create one** with `create_alias`: the website as a bare domain, a short `label` the
-   user will recognise, and an `idempotencyKey` (any unique string, such as
-   `signup-figma.com-<date>`), so a retry never makes a second address.
+   user will recognise, and an `idempotencyKey` (any unique string, such as the word signup, the
+   site's name and today's date), so a retry never makes a second address.
 3. **Use the returned `address`** in the form's email field. Never type, guess or reveal the
    user's real address; GhostBox never returns it, and you should not look for it elsewhere.
 4. **Confirmation emails** go to the user's inbox. To check that one arrived, read
@@ -48,12 +47,12 @@ instead of finding them by hitting a limit.
 Options worth knowing when creating:
 
 - `singleUse: true`: the address pauses itself after the first email. Good for
-  one-time codes, receipts and downloads.
+  one-time codes, receipts and one-off offers.
 - `expiresAt` (an ISO time): stops forwarding after a date, for trials and events.
-- `style`: `random`, `cool`, `words` or `cheeky` (`k7f2q9mx3t@…`, `velvet.thunder.24@…`,
-  `haunted.toaster.13@…`, `goose.lawyer.42@…`). Leave it out to use the user's saved style (else
-  `random` for agents). Only pass one when the user asks for it.
-- `prefix`: a word in front of the address, such as `shop.haunted.toaster.13@…`.
+- `style`: `random` (letters and digits), or `cool`, `words` or `cheeky` (two words and a number, in
+  a cool, everyday or silly mood). Leave it out to use the user's saved style (else `random` for
+  agents). Only pass one when the user asks for it.
+- `prefix`: a word in front of the address, such as "shop".
   Leave it out to use the user's saved prefix; `""` means none. Role, brand, spam and rude words
   are refused with `bad_request`; pick another word rather than retrying the same one.
 - `list_alias_styles` shows each style with examples and the user's defaults.
@@ -87,8 +86,8 @@ Errors carry a code (`bad_request: …`).
 | `unauthorized` | The sign-in is missing, ended or was revoked | Ask the user to reconnect GhostBox under Connectors and sign in again |
 | `forbidden` | The connection lacks a scope, or the action is app-only | Tell the user what this connection cannot do |
 | `not_found` | No such address for this user | Check the address with `list_aliases` |
-| `conflict` | No verified mailbox yet, or the address is paused (the message says which) | No mailbox: tell the user to add and verify one at `https://ghostbox.me/account` or in the app. Paused: resume it with `update_alias` if the user wants mail again |
-| `limit_reached` | A daily cap (resets at midnight UTC; `whoami` shows when) or a plan limit (no reset) | Do not retry in a loop. Tell the user which: wait for the reset, or upgrade. A plan limit's message carries the upgrade link (`https://ghostbox.me/upgrade?plan=plus`): give it to the user, who upgrades in any browser, no app needed |
+| `conflict` | No verified mailbox yet, or the address is paused (the message says which) | No mailbox: tell the user to add and verify one on the account page of GhostBox's website or in the app. Paused: resume it with `update_alias` if the user wants mail again |
+| `limit_reached` | A daily cap (resets at midnight UTC; `whoami` shows when) or a plan limit (no reset) | Do not retry in a loop. Tell the user which: wait for the reset, or upgrade. A plan limit's message carries an upgrade link: give it to the user, who upgrades in any browser, no app needed |
 | `rate_limited` | Too many requests just now | Wait the seconds it names (`Try again in N seconds`), then retry once |
 | `feature_disabled` | The agent inbox is off | Fall back to `get_alias_activity` and ask the user |
 
